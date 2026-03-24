@@ -1,0 +1,30 @@
+model Customer {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique
+  name      String
+  phone     String?
+  createdAt DateTime  @default(now())
+  invoices  Invoice[]
+}
+
+model Invoice {
+  id         Int        @id @default(autoincrement())
+  total      Decimal
+  status     String     @default("draft")
+  customerId Int
+  customer   Customer   @relation(fields: [customerId], references: [id])
+  createdAt  DateTime   @default(now())
+  lineItems  LineItem[]
+
+  @@index([customerId])
+}
+
+model LineItem {
+  id          Int     @id @default(autoincrement())
+  description String
+  amount      Float
+  invoiceId   Int
+  invoice     Invoice @relation(fields: [invoiceId], references: [id])
+
+  @@index([invoiceId])
+}

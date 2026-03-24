@@ -1,0 +1,23 @@
+{
+  "name": "prisma-schema-gen",
+  "version": "1.0.0",
+  "description": "Analyzes TypeScript/Node.js codebases to auto-generate optimized Prisma schema files from existing data models, interfaces, and ORM entities.",
+  "main": "lib/index.js",
+  "scripts": {
+    "test": "node tests/run_tests.js",
+    "analyze": "bash scripts/analyze_models.sh",
+    "validate": "bash scripts/validate_schema.sh"
+  },
+  "keywords": [
+    "prisma",
+    "schema",
+    "typescript",
+    "typeorm",
+    "sequelize",
+    "code-analysis",
+    "orm",
+    "migration"
+  ],
+  "author": "NeoSkillFactory",
+  "license": "MIT"
+}
